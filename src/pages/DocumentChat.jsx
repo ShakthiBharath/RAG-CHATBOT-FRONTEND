@@ -107,10 +107,12 @@ function DocumentChat(){
         try{
             setSelectedDocument(doc);
             setSummary(doc.summary);
+            // clear previous chat history while loading new document's history
+            setChatHistory([]);
             const response= await axios.get(`${import.meta.env.VITE_API_BASE_URL}/chat-history/${doc.document_id}`,
                 {
-                    header:{
-                        Authorization: `${token}`
+                    headers:{
+                        Authorization: `Bearer ${token}`
                     }
                 }
             )
